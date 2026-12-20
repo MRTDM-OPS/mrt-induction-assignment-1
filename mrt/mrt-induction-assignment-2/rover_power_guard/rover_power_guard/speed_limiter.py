@@ -28,7 +28,7 @@ class SpeedLimiter(Node):
     """Forwards operator commands, slowed down according to battery health."""
 
     def __init__(self):
-        """Create the publishers, subscribers, timers and parameters."""
+        """Subscribe to commands and health updates and publish limited commands."""
         super().__init__('speed_limiter')
 
         # No status received yet -> None (treated as fail-safe stop).

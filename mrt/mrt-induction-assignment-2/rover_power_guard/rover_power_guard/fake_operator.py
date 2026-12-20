@@ -16,7 +16,7 @@ class FakeOperator(Node):
     """Keeps requesting the same forward speed, forever."""
 
     def __init__(self):
-        """Create the publishers, subscribers, timers and parameters."""
+        """Publish forward commands at 10 Hz."""
         super().__init__('fake_operator')
         self.pub = self.create_publisher(Twist, 'cmd_vel_raw', 10)
         self.timer = self.create_timer(PUBLISH_PERIOD_S, self.publish_command)

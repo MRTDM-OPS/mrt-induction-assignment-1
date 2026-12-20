@@ -23,7 +23,7 @@ class HealthMonitor(Node):
     """Remembers the latest battery value and reports a health status."""
 
     def __init__(self):
-        """Create the publishers, subscribers, timers and parameters."""
+        """Set the battery thresholds and start the status timer."""
         super().__init__('health_monitor')
 
         # Parameters.

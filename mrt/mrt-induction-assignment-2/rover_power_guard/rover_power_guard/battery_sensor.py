@@ -19,7 +19,7 @@ class BatterySensor(Node):
     """Simulated battery that loses charge at a constant rate."""
 
     def __init__(self):
-        """Create the publishers, subscribers, timers and parameters."""
+        """Set the drain rate and start the battery publisher."""
         super().__init__('battery_sensor')
 
         # Parameters
