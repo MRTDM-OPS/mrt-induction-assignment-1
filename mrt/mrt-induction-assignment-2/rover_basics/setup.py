@@ -16,7 +16,7 @@ setup(
     zip_safe=True,
     maintainer='dhruv-mishra',
     maintainer_email='26b3928@iitb.ac.in',
-    description='TODO: Package description',
+    description='Battery publisher and mode service for the rover',
     license='TODO: License declaration',
     extras_require={
         'test': [

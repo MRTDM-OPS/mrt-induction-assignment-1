@@ -3,7 +3,7 @@
 <package format="3">
   <name>rover_interfaces</name>
   <version>0.0.0</version>
-  <description>TODO: Package description</description>
+  <description>SetMode service definition</description>
   <maintainer email="26b3928@iitb.ac.in">dhruv-mishra</maintainer>
   <license>TODO: License declaration</license>
 

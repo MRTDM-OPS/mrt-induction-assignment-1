@@ -11,12 +11,10 @@ find_package(ament_cmake REQUIRED)
 # further dependencies manually.
 # find_package(<dependency> REQUIRED)
 
-#ADDED */
 install(
     DIRECTORY urdf
     DESTINATION share/${PROJECT_NAME}
 )
-#ADDED /*
 
 if(BUILD_TESTING)
   find_package(ament_lint_auto REQUIRED)
