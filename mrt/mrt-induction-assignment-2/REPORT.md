@@ -1,4 +1,4 @@
-I called /set_mode with MANUAL. The service replied with success=True and “mode changed to MANUAL”. When I checked /mode afterwards, the actual value was just MANUAL.
+I called /set_mode with MANUAL. The service replied with success=True and “mode changed to MANUAL”. /mode published MANUAL.
 
 On /battery I got 20 readings of 99.0 in 10 seconds. The first drop was from 100% to 99%. I set drain_rate to 5.0 on /battery_node while it was running and the next drop was from 99% to 94%.
 
@@ -12,7 +12,7 @@ I then ran simulation.launch.py with render_engine:=ogre. This started the Mars 
 
 ![gazebo](media/gazebo.png)
 
-With i the forward speed on /odom went up to 0.50 m/s. I used u to turn towards a boulder, then k to stop. I backed up with the comma key at −0.50 m/s and turned right with l. After the final stop both speeds were zero. The last odometry reading was x = 2.559 m and y = −0.203 m.
+When I pressed i, /odom showed a forward speed of 0.50 m/s. I used u to turn towards a boulder, then k to stop. I backed up with the comma key at −0.50 m/s and turned right with l. After the final stop both speeds were zero. The last odometry reading was x = 2.559 m and y = −0.203 m.
 
 [Watch the Gazebo driving video](https://drive.google.com/file/d/1HdRd9fPAwDRj154EwahM-yzzH9haMEQY/view?usp=drivesdk)
 
@@ -60,9 +60,9 @@ ros2 topic list           gz topic -l
 
 [Battery and mode output](media/basics.txt) · [Bridge and odometry output](media/drive.txt)
 
-For C1 I called /set_mode with AUTONOMOUS. The health node printed “Self check passed” but my terminal was still waiting when the five second timeout ended the call. The health node had already done its job.
+For C1 I called /set_mode with AUTONOMOUS. The health node printed “Self check passed” but my terminal was still waiting when the five second timeout ended the call. The delay was in the mode server.
 
-The only executor thread was inside the service callback waiting for the reply. That same thread had to process the reply before the callback could finish. I used call_async and awaited the future, with the client and service in different callback groups. Now the executor can handle the reply and the same call returns success=True. The check still has to pass.
+The only executor thread was inside the service callback waiting for the reply. That same thread had to process the reply before the callback could finish. I used call_async and awaited the future, with the client and service in different callback groups. With that change, the same request returned success=True after the health check passed.
 
 ![c1](media/c1.png)
 
@@ -92,7 +92,7 @@ My first T4 run produced two zero Twist messages. The first arrived after 516.82
 
 For C3 I expected 3,000 messages at 100 Hz over 30 seconds. My guess was around 300 missing for BEST_EFFORT and close to zero for RELIABLE, because it retries.
 
-What threw me off was getting 0 missing numbers even on BEST_EFFORT. Both runs got all 3,000 messages with 10% loss turned on. I checked tc -s qdisc show dev lo and the drop count had gone up from 201 to 429 during the BEST_EFFORT run. So packets were getting dropped, but I still had every number from 1 to 3,000. [First run](media/c3-first.txt)
+With 10% loss enabled, both runs still received all 3,000 messages. I checked tc -s qdisc show dev lo and the drop count had gone up from 201 to 429 during the BEST_EFFORT run. The drop count was for the whole interface, so it didn’t tell me whether any of those packets carried /counter messages. [First run](media/c3-first.txt)
 
 Both nodes were on the same laptop. Fast DDS can pass messages through shared memory, which would skip the loopback interface where I’d set up packet loss. That would explain why the counter showed no gaps.
 
@@ -103,7 +103,7 @@ When I separated the shared memory mounts I got no messages at all. I got it wor
 | RELIABLE | 3000 | 2718 | 282 |
 | BEST_EFFORT | 3000 | 2680 | 320 |
 
-BEST_EFFORT missed 320 of 3,000 samples. I got gaps throughout the run, starting at 12, 35 and 38. RELIABLE received 2,718 of 3,000 in sequence. All 282 missing numbers were at the end. That looked like a backlog, so I repeated the reliable test and left time for retries after taking the 30 second reading.
+The first gaps in BEST_EFFORT were at 12, 35 and 38. RELIABLE had no gaps up to 2,718, but nothing after that had arrived by the deadline. That looked like a backlog, so I repeated the reliable test and left time for retries after taking the 30 second reading.
 
 On the repeat, RELIABLE had 2,928 samples at 30 s and 2,999 after up to 12 s for recovery. So 71 arrived late and one was still missing. Retries helped but didn’t guarantee delivery by the deadline.
 
@@ -111,7 +111,7 @@ When I paired a BEST_EFFORT publisher with a RELIABLE subscriber I got no data. 
 
 [c3-prediction](media/c3-prediction.txt) · [c3-isolated](media/c3-isolated.txt) · [c3-loopback](media/c3-loopback.txt) · [c3-recovery](media/c3-recovery.txt)
 
-For C4 I ran ros2 launch rover_power_guard bringup.launch.py. The battery was publishing but there was no speed output on /cmd_vel. I found three separate problems.
+For C4 I ran ros2 launch rover_power_guard bringup.launch.py. The battery was publishing but there was no speed output on /cmd_vel. I checked the battery, the clock and the topic names.
 
 1. ros2 topic info /battery -v showed BEST_EFFORT on the sensor and RELIABLE on the monitor. This meant the monitor never got a new battery value. I used qos_profile_sensor_data for its subscription too.
 

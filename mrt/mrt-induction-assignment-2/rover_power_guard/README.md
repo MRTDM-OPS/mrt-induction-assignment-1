@@ -1,4 +1,4 @@
-This is the corrected version of omeganebula4/rover_power_guard for C4. It simulates a draining battery and limits the rover’s speed. You can test it without Gazebo.
+For C4, use the copy of omeganebula4/rover_power_guard in this folder. It simulates the battery drain, so you can check the speed limit without Gazebo.
 
 Build Assignment 2 as described in the main README. Open two terminals in mrt/mrt-induction-assignment-2 and run source install/setup.bash in both.
 

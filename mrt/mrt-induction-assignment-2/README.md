@@ -1,6 +1,6 @@
-Dhruv Mishra completed Assignment 2 using ROS 2 Jazzy and Gazebo Harmonic. The results and video links are in REPORT.md.
+I’m Dhruv Mishra. I used ROS 2 Jazzy and Gazebo Harmonic. REPORT.md has the test results and both videos.
 
-Open mrt/mrt-induction-assignment-2 and run source /opt/ros/jazzy/setup.bash && colcon build once. In each terminal, open the same folder and run source install/setup.bash before starting. Use a separate ROS domain from any hardware and stop each task before starting the next.
+From mrt/mrt-induction-assignment-2, run source /opt/ros/jazzy/setup.bash && colcon build once. In each new terminal, return to that folder and run source install/setup.bash before starting. Use a separate ROS domain from any hardware and stop each task before starting the next.
 
 For Task 1, run ros2 launch rover_basics bringup.launch.py in one terminal. In another, switch to manual mode with ros2 service call /set_mode rover_interfaces/srv/SetMode "{mode: MANUAL}" and check it with ros2 topic echo /mode --once. Run ros2 param set /battery_node drain_rate 5.0 and watch the battery level with ros2 topic echo /battery.
 
