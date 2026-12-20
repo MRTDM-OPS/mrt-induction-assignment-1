@@ -92,7 +92,11 @@ My first T4 run produced two zero Twist messages. The first arrived after 516.82
 
 For C3 I expected 3,000 messages at 100 Hz over 30 seconds. My guess was around 300 missing for BEST_EFFORT and close to zero for RELIABLE, because it retries.
 
-My first run lost no samples even though tc showed dropped packets. Local DDS traffic can use shared memory. Separating the shared memory mounts alone broke delivery, so I forced UDP, disabled data sharing and used SUBNET discovery with only loopback up in a private network namespace. I applied 10% packet loss inside that namespace. The publisher sent sequence numbers 1 to 3,000. I counted missing numbers 30 seconds after the first sample arrived, so a message could be late and still show up in the recovery check.
+What threw me off was getting 0 missing numbers even on BEST_EFFORT. Both runs got all 3,000 messages with 10% loss turned on. I checked tc -s qdisc show dev lo and the drop count had gone up from 201 to 429 during the BEST_EFFORT run. So packets were getting dropped, but I still had every number from 1 to 3,000. [First run](media/c3-first.txt)
+
+Both nodes were on the same laptop. Fast DDS can pass messages through shared memory, which would skip the loopback interface where I’d set up packet loss. That would explain why the counter showed no gaps.
+
+When I separated the shared memory mounts I got no messages at all. I got it working with UDP, data sharing off and SUBNET discovery inside a private network namespace with only loopback active. I counted gaps 30 seconds after the first message arrived.
 
 | QoS | Sent | Received at 30 s | Missing at 30 s |
 |---|---:|---:|---:|
@@ -105,7 +109,7 @@ On the repeat, RELIABLE had 2,928 samples at 30 s and 2,999 after up to 12 s for
 
 When I paired a BEST_EFFORT publisher with a RELIABLE subscriber I got no data. ros2 topic info /counter -v showed the incompatible reliability settings. The publisher couldn’t give the guarantee the subscriber requested.
 
-[c3-prediction](media/c3-prediction.txt) · [c3-first](media/c3-first.txt) · [c3-isolated](media/c3-isolated.txt) · [c3-loopback](media/c3-loopback.txt) · [c3-recovery](media/c3-recovery.txt)
+[c3-prediction](media/c3-prediction.txt) · [c3-isolated](media/c3-isolated.txt) · [c3-loopback](media/c3-loopback.txt) · [c3-recovery](media/c3-recovery.txt)
 
 For C4 I ran ros2 launch rover_power_guard bringup.launch.py. The battery was publishing but there was no speed output on /cmd_vel. I found three separate problems.
 
