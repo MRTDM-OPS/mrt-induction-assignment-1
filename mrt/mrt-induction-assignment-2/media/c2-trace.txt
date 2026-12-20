@@ -1,0 +1,9 @@
+T1 PASS /mode = MANUAL IDLE -> MANUAL
+T2 PASS /mode = MANUAL IDLE rejected
+T3 PASS /mode = MANUAL FLY rejected
+T4 FAIL /mode = SAFE 1 zero Twist, 661.77 ms from last send
+T5 PASS /mode = AUTONOMOUS 5 s without velocity
+T6 PASS /mode = SAFE battery 8%
+T7 PASS /mode = SAFE battery 12%, IDLE rejected
+T8 PASS /mode = IDLE battery 50%, IDLE accepted
+T9 PASS /mode = SAFE MANUAL rejected

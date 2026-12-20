@@ -1,0 +1,5 @@
+[INFO] [1797764737.397892803] [waypoint_driver]: Point 1 target (2, 0) odom (1.883, 0.000) error 0.117 m
+[INFO] [1797764743.638694858] [waypoint_driver]: Point 2 target (2, 2) odom (2.005, 1.884) error 0.116 m
+[INFO] [1797764749.826535619] [waypoint_driver]: Point 3 target (0, 2) odom (0.118, 2.005) error 0.118 m
+[INFO] [1797764756.049352425] [waypoint_driver]: Point 4 target (0, 0) odom (-0.004, 0.118) error 0.118 m
+[INFO] [1797764756.083729569] [waypoint_driver]: Stopped at (-0.004, 0.115)

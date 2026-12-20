@@ -1,0 +1,6 @@
+waiting for service to become available...
+requester: making request: rover_interfaces.srv.SetMode_Request(mode='AUTONOMOUS')
+
+response:
+rover_interfaces.srv.SetMode_Response(success=True, message='mode is now AUTONOMOUS')
+

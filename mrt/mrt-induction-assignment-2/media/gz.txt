@@ -1,0 +1,16 @@
+/clock
+/cmd_vel
+/gazebo/resource_paths
+/model/mrt_rover/tf
+/odom
+/stats
+/world/mars/clock
+/world/mars/dynamic_pose/info
+/world/mars/pose/info
+/world/mars/scene/deletion
+/world/mars/scene/info
+/world/mars/state
+/world/mars/stats
+/model/mrt_rover/enable
+/world/mars/light_config
+/world/mars/material_color

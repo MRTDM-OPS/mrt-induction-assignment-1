@@ -1,0 +1,23 @@
+Visualization Manager:
+  Global Options:
+    Fixed Frame: base_link
+    Background Color: 56; 60; 66
+  Displays:
+    - Class: rviz_default_plugins/RobotModel
+      Name: Rover
+      Enabled: true
+      Description Source: Topic
+      Description Topic:
+        Value: /robot_description
+        Durability Policy: Transient Local
+        Reliability Policy: Reliable
+      Visual Enabled: true
+  Views:
+    Current:
+      Class: rviz_default_plugins/Orbit
+      Distance: 1.4
+      Pitch: 0.45
+      Yaw: 0.9
+Window Geometry:
+  Width: 1000
+  Height: 700

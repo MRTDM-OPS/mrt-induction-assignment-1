@@ -1,0 +1,82 @@
+ros2 node list
+/battery_sensor
+/fake_operator
+/health_monitor
+/rover/speed_limiter
+ros2 topic list
+/battery
+/clock
+/cmd_vel_raw
+/health_status
+/parameter_events
+/rosout
+/rover/cmd_vel
+/rover/cmd_vel_raw
+/rover/health_status
+ros2 topic info /battery -v
+Type: std_msgs/msg/Float32
+
+Publisher count: 1
+
+Node name: battery_sensor
+Node namespace: /
+Topic type: std_msgs/msg/Float32
+Topic type hash: RIHS01_7170d3d8f841f7be3172ce5f4f59f3a4d7f63b0447e8b33327601ad64d83d6e2
+Endpoint type: PUBLISHER
+GID: 01.0f.04.af.62.25.01.8c.00.00.00.00.00.00.13.03
+QoS profile:
+  Reliability: BEST_EFFORT
+  History (Depth): UNKNOWN
+  Durability: VOLATILE
+  Lifespan: Infinite
+  Deadline: Infinite
+  Liveliness: AUTOMATIC
+  Liveliness lease duration: Infinite
+
+Subscription count: 1
+
+Node name: health_monitor
+Node namespace: /
+Topic type: std_msgs/msg/Float32
+Topic type hash: RIHS01_7170d3d8f841f7be3172ce5f4f59f3a4d7f63b0447e8b33327601ad64d83d6e2
+Endpoint type: SUBSCRIPTION
+GID: 01.0f.04.af.63.25.36.e0.00.00.00.00.00.00.14.04
+QoS profile:
+  Reliability: RELIABLE
+  History (Depth): UNKNOWN
+  Durability: VOLATILE
+  Lifespan: Infinite
+  Deadline: Infinite
+  Liveliness: AUTOMATIC
+  Liveliness lease duration: Infinite
+
+ros2 topic info /clock
+Type: rosgraph_msgs/msg/Clock
+Publisher count: 0
+Subscription count: 1
+ros2 node info /rover/speed_limiter
+/rover/speed_limiter
+  Subscribers:
+    /rover/cmd_vel_raw: geometry_msgs/msg/Twist
+    /rover/health_status: std_msgs/msg/String
+  Publishers:
+    /parameter_events: rcl_interfaces/msg/ParameterEvent
+    /rosout: rcl_interfaces/msg/Log
+    /rover/cmd_vel: geometry_msgs/msg/Twist
+  Service Servers:
+    /rover/speed_limiter/describe_parameters: rcl_interfaces/srv/DescribeParameters
+    /rover/speed_limiter/get_parameter_types: rcl_interfaces/srv/GetParameterTypes
+    /rover/speed_limiter/get_parameters: rcl_interfaces/srv/GetParameters
+    /rover/speed_limiter/get_type_description: type_description_interfaces/srv/GetTypeDescription
+    /rover/speed_limiter/list_parameters: rcl_interfaces/srv/ListParameters
+    /rover/speed_limiter/set_parameters: rcl_interfaces/srv/SetParameters
+    /rover/speed_limiter/set_parameters_atomically: rcl_interfaces/srv/SetParametersAtomically
+  Service Clients:
+
+  Action Servers:
+
+  Action Clients:
+
+ros2 param get /health_monitor use_sim_time
+Boolean value is: True
+No status in 3 seconds

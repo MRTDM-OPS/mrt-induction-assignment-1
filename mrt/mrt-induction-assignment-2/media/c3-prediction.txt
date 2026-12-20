@@ -1,0 +1,1 @@
+Before running: 100 Hz x 30 s = 3000 intended samples. With UDP loss of 10%, I expect about 300 missing for best effort, close to zero for reliable after retries. A best-effort publisher cannot satisfy a reliable subscriber.

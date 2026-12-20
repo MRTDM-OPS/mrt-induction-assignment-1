@@ -1,0 +1,9 @@
+RELIABLE
+Matched subscribers: 1
+Sent 3000 in 29.990 s
+Received 2928 missing 72 first gaps [2514, 2930, 2931, 2932, 2933, 2934, 2935, 2936, 2937, 2938]
+Missing per 5 s: [0, 0, 0, 0, 0, 72]
+After recovery 2999 missing 1
+qdisc netem 8007: root refcnt 2 limit 1000 loss 10%
+ Sent 583670 bytes 2915 pkt (dropped 329, overlimits 0 requeues 0) 
+ backlog 0b 0p requeues 0
